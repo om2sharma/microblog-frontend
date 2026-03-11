@@ -1,0 +1,14 @@
+:root { --danger:#d93025; --danger-hover:#c62821; --border:#eff3f4; }
+
+.auth-action { padding: 20px 0; }
+.auth-action__title { margin: 0 0 16px; font-size: 22px; font-weight: 700; }
+
+.btn {
+  height: 40px; border-radius: 20px; border: none; cursor: pointer;
+  padding: 0 16px; font-weight: 700; color: #fff; background: var(--danger);
+}
+.btn:hover { background: var(--danger-hover); }
+.btn[disabled] { opacity: .6; cursor: not-allowed; }
+
+.ok { color: #167c2d; margin-top: 10px; font-weight: 600; }
+.server-error { color: var(--danger); margin-top: 8px; }

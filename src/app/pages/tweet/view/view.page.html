@@ -1,0 +1,16 @@
+<section *ngIf="tweet">
+    <header class="h">
+        <span>ID #{{tweet.id}}</span>
+        <span>by {{tweet.authorId}}</span>
+        <time>{{tweet.createdAt | date:'short'}}</time>
+    </header>
+
+    <div class="content" *ngIf="tweet.content">{{tweet.content}}</div>
+    <div class="meta" *ngIf="tweet.hashtags?.length">Tags: {{tweet.hashtags.join(' ')}}</div>
+
+    <footer class="actions">
+        <button (click)="like()">Like</button>
+        <button (click)="retweet()">Retweet</button>
+        <button (click)="delete()">Delete</button>
+    </footer>
+</section>

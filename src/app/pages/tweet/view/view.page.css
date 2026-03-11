@@ -1,0 +1,15 @@
+.h {
+    display: flex;
+    gap: 1rem;
+    color: #666;
+}
+
+.content {
+    margin: .75rem 0;
+    white-space: pre-wrap;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}

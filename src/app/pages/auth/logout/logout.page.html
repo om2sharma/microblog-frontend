@@ -1,0 +1,10 @@
+<section class="auth-action">
+  <h1 class="auth-action__title">Logout</h1>
+
+  <button class="btn btn--danger" (click)="logout()" [disabled]="loading">
+    {{ loading ? 'Logging out...' : 'Logout' }}
+  </button>
+
+  <p class="ok" *ngIf="message">{{ message }}</p>
+  <p class="server-error" *ngIf="serverError">{{ serverError }}</p>
+</section>

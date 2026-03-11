@@ -1,0 +1,53 @@
+.profile {
+    padding: 16px 0;
+    display: grid;
+    gap: 16px;
+}
+
+.profile__header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+}
+
+.profile__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile__name {
+    margin: 0;
+    font-size: 22px;
+}
+
+.profile__handle {
+    margin: 2px 0 0;
+    color: #536471;
+}
+
+.profile__bio {
+    margin: 8px 0 0;
+}
+
+.profile__stats {
+    display: flex;
+    gap: 16px;
+    border-top: 1px solid #eff3f4;
+    padding-top: 12px;
+}
+
+.stat {
+    display: grid;
+}
+
+.stat__num {
+    font-weight: 700;
+}
+
+.stat__label {
+    color: #536471;
+    font-size: 12px;
+}

@@ -1,0 +1,39 @@
+<section class="auth">
+  <h1 class="auth__title">Log in to Microblog</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="auth__form">
+    <div class="field">
+      <label for="usernameOrEmail">Username or Email</label>
+      <input
+        id="usernameOrEmail"
+        type="text"
+        formControlName="usernameOrEmail"
+        placeholder="e.g. alice or alice@example.com" />
+      <small class="error" *ngIf="f.usernameOrEmail.touched && f.usernameOrEmail.invalid">
+        <span *ngIf="f.usernameOrEmail.errors?.['required']">This field is required.</span>
+        <span *ngIf="f.usernameOrEmail.errors?.['minlength']">Minimum 3 characters.</span>
+        <span *ngIf="f.usernameOrEmail.errors?.['maxlength']">Maximum 255 characters.</span>
+      </small>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Your password" />
+      <small class="error" *ngIf="f.password.touched && f.password.invalid">
+        <span *ngIf="f.password.errors?.['required']">Password is required.</span>
+        <span *ngIf="f.password.errors?.['minlength']">Minimum 8 characters.</span>
+        <span *ngIf="f.password.errors?.['maxlength']">Maximum 64 characters.</span>
+      </small>
+    </div>
+
+    <button class="btn btn--primary" type="submit" [disabled]="loading">
+      {{ loading ? 'Signing in...' : 'Log in' }}
+    </button>
+
+    <p class="server-error" *ngIf="serverError">{{ serverError }}</p>
+  </form>
+</section>

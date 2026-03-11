@@ -1,0 +1,18 @@
+:root { --brand:#1d9bf0; --brand-hover:#1a8cd8; --danger:#d93025; --border:#eff3f4; }
+
+.auth-action { padding: 20px 0; }
+.auth-action__title { margin: 0 0 16px; font-size: 22px; font-weight: 700; }
+
+.btn {
+  height: 40px; border-radius: 20px; border: none; cursor: pointer;
+  padding: 0 16px; font-weight: 700; color: #fff; background: var(--brand);
+}
+.btn:hover { background: var(--brand-hover); }
+.btn[disabled] { opacity: .6; cursor: not-allowed; }
+
+.result {
+  margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #fafafa; overflow: auto;
+}
+
+.server-error { color: var(--danger); margin-top: 8px; }

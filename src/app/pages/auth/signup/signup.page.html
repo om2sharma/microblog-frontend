@@ -1,0 +1,52 @@
+<section class="auth">
+  <h1 class="auth__title">Create your account</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="auth__form">
+
+    <div class="field">
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text" formControlName="fullName" placeholder="Alice Wonderland" />
+      <small class="error" *ngIf="f.fullName.touched && f.fullName.invalid">
+        <span *ngIf="f.fullName.errors?.['required']">Full name is required.</span>
+        <span *ngIf="f.fullName.errors?.['minlength']">Minimum 2 characters.</span>
+        <span *ngIf="f.fullName.errors?.['maxlength']">Maximum 100 characters.</span>
+      </small>
+    </div>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" type="text" formControlName="username" placeholder="alice" />
+      <small class="error" *ngIf="f.username.touched && f.username.invalid">
+        <span *ngIf="f.username.errors?.['required']">Username is required.</span>
+        <span *ngIf="f.username.errors?.['minlength']">Minimum 3 characters.</span>
+        <span *ngIf="f.username.errors?.['maxlength']">Maximum 30 characters.</span>
+      </small>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="alice@example.com" />
+      <small class="error" *ngIf="f.email.touched && f.email.invalid">
+        <span *ngIf="f.email.errors?.['required']">Email is required.</span>
+        <span *ngIf="f.email.errors?.['email']">Enter a valid email.</span>
+        <span *ngIf="f.email.errors?.['maxlength']">Maximum 255 characters.</span>
+      </small>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="Minimum 8 characters" />
+      <small class="error" *ngIf="f.password.touched && f.password.invalid">
+        <span *ngIf="f.password.errors?.['required']">Password is required.</span>
+        <span *ngIf="f.password.errors?.['minlength']">Minimum 8 characters.</span>
+        <span *ngIf="f.password.errors?.['maxlength']">Maximum 64 characters.</span>
+      </small>
+    </div>
+
+    <button class="btn btn--primary" type="submit" [disabled]="loading || form.invalid">
+      {{ loading ? 'Creating account...' : 'Sign up' }}
+    </button>
+
+    <p class="server-error" *ngIf="serverError">{{ serverError }}</p>
+  </form>
+</section>

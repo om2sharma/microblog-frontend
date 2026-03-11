@@ -1,0 +1,68 @@
+:root {
+    --border: #bcc7ca;
+    --brand: #1d9bf0;
+    --brand-hover: #1a8cd8;
+    --danger: #d93025;
+}
+
+.avatar {
+    padding: 16px 0;
+}
+
+.avatar__title {
+    margin: 0 0 16px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.avatar__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.avatar__img {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+.avatar__pick,
+.avatar__preview {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: 1px dashed var(--border);
+    display: grid;
+    place-items: center;
+    color: #536471;
+}
+
+.btn {
+    height: 40px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    padding: 0 16px;
+    font-weight: 700;
+    color: #1b1a1a;
+    background: var(--brand);
+    margin-top: 8px;
+}
+
+.btn:hover {
+    background: var(--brand-hover);
+}
+
+.server-error {
+    color: var(--danger);
+    margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+    .avatar__row {
+        grid-template-columns: 1fr;
+    }
+}

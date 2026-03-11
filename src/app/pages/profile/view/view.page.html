@@ -1,0 +1,21 @@
+<section class="profile" *ngIf="!loading; else spin">
+    <div class="profile__header">
+        <img class="profile__avatar" [src]="user?.profileImage" alt="Avatar" />
+        <div>
+            <h1 class="profile__name">{{ user?.fullName }}</h1>
+            <p class="profile__handle">&#64;{{ user?.username }}</p>
+            <p class="profile__bio" *ngIf="user?.bio">{{ user?.bio }}</p>
+        </div>
+    </div>
+
+    <div class="profile__stats">
+        <div class="stat" *ngFor="let k of (stats | keyvalue)">
+            <span class="stat__num">{{ k.value }}</span>
+            <span class="stat__label">{{ k.key }}</span>
+        </div>
+    </div>
+</section>
+
+<ng-template #spin>
+    <p>Loading profile…</p>
+</ng-template>

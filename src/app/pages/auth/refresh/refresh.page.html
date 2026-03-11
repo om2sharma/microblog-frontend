@@ -1,0 +1,10 @@
+<section class="auth-action">
+  <h1 class="auth-action__title">Refresh Session</h1>
+
+  <button class="btn btn--primary" (click)="refresh()" [disabled]="loading">
+    {{ loading ? 'Refreshing...' : 'Refresh Token' }}
+  </button>
+
+  <pre class="result" *ngIf="resultJson">{{ resultJson }}</pre>
+  <p class="server-error" *ngIf="serverError">{{ serverError }}</p>
+</section>

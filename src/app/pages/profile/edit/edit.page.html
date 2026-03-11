@@ -1,0 +1,26 @@
+<section class="edit">
+    <h1 class="edit__title">Edit profile</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="edit__form">
+        <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" type="text" formControlName="fullName" placeholder="Your full name" />
+            <small class="error" *ngIf="f.fullName.touched && f.fullName.invalid">
+                <span *ngIf="f.fullName.errors?.['minlength']">Minimum 2 characters.</span>
+                <span *ngIf="f.fullName.errors?.['maxlength']">Maximum 100 characters.</span>
+            </small>
+        </div>
+
+        <div class="field">
+            <label for="bio">Bio</label>
+            <textarea id="bio" rows="3" formControlName="bio"
+                placeholder="Tell people about yourself (max 160 chars)"></textarea>
+            <small class="error" *ngIf="f.bio.touched && f.bio.invalid">
+                <span *ngIf="f.bio.errors?.['maxlength']">Maximum 160 characters.</span>
+            </small>
+        </div>
+
+        <button class="btn btn--primary" type="submit" [disabled]="loading || form.invalid">Save changes</button>
+        <p class="server-error" *ngIf="serverError">{{ serverError }}</p>
+    </form>
+</section>

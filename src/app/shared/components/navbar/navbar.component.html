@@ -1,0 +1,64 @@
+<nav class="nav">
+  <!-- Brand -->
+  <div class="nav__brand">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeDropdown()">
+      <img src="/images/logo.png" alt="MicroblogLogo" class="nav__logo-img" />
+      Microblog 
+    </a>
+  </div>
+
+  <!-- Primary menu -->
+  <ul class="nav__menu">
+    <li>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeDropdown()">
+        Home
+      </a>
+    </li>
+    <li>
+      <a routerLink="/explore" routerLinkActive="active" (click)="closeDropdown()">
+        Explore
+      </a>
+    </li>
+  </ul>
+
+  <!-- Session: NOT logged in -->
+  <div class="nav__session" *ngIf="!authUser; else loggedIn">
+    <a routerLink="/login" routerLinkActive="active">Login</a>
+    <a routerLink="/signup" routerLinkActive="active">Sign up</a>
+  </div>
+
+  <!-- Session: logged in -->
+  <ng-template #loggedIn>
+    <div class="nav__session">
+      <!-- Avatar button -->
+      <button type="button" class="nav__avatar" (click)="toggleDropdown()" aria-haspopup="menu"
+        [attr.aria-expanded]="dropdownOpen">
+        <span class="nav__avatar-initials" aria-hidden="true">{{ initials }}</span>
+        <span class="nav__avatar-name">{{ authUser?.fullName }}</span>
+        <span class="nav__avatar-caret">▾</span>
+      </button>
+      
+      <!-- Dropdown -->
+      <div class="nav__menu" *ngIf="dropdownOpen" role="menu">
+        <a class="nav__menu-item" [routerLink]="['/users/', authUser?.id]" (click)="closeDropdown()" role="menuitem">
+          My Profile
+        </a>
+
+        <a class="nav__menu-item" routerLink="/settings/profile" (click)="closeDropdown()" role="menuitem">
+          Edit Profile
+        </a>
+
+        <a class="nav__menu-item" routerLink="/settings/avatar" (click)="closeDropdown()" role="menuitem">
+          Change Avatar
+        </a>
+
+        <hr class="nav__divider" />
+
+        <!-- Direct logout trigger -->
+        <a class="nav__menu-item nav__logout" (click)="onLogout($event)" role="menuitem">
+          Logout
+        </a>
+      </div>
+    </div>
+  </ng-template>
+</nav>

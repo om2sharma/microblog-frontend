@@ -1,0 +1,6 @@
+<h2>Explore</h2>
+<article *ngFor="let t of page?.content" class="tweet">
+    <div>#{{t.id}} by {{t.authorId}} • {{t.createdAt | date:'short'}}</div>
+    <div *ngIf="t.content">{{t.content}}</div>
+    <a [routerLink]="['/tweets', t.id]">View</a>
+</article>

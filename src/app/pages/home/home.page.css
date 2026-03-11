@@ -1,0 +1,42 @@
+.composer {
+    border-bottom: 1px solid #eee;
+    padding: 1rem;
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+.row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: .5rem;
+}
+
+.feed .tweet {
+    padding: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+header {
+    display: flex;
+    gap: 1rem;
+    color: #666;
+    font-size: .9rem;
+}
+
+.content {
+    margin: .5rem 0;
+    white-space: pre-wrap;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.tag {
+    margin-right: .35rem;
+    color: #0a58ca;
+}

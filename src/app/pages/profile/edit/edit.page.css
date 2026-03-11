@@ -1,0 +1,64 @@
+:root {
+    --border: #eff3f4;
+    --brand: #1d9bf0;
+    --brand-hover: #1a8cd8;
+    --danger: #d93025;
+}
+
+.edit {
+    padding: 16px 0;
+}
+
+.edit__title {
+    margin: 0 0 16px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.edit__form {
+    display: grid;
+    gap: 14px;
+    max-width: 520px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+input,
+textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 2px rgba(29, 155, 240, .15);
+}
+
+.btn {
+    height: 40px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    padding: 0 16px;
+    font-weight: 700;
+    color: #0a0a0a;
+    background: var(--brand);
+}
+
+.btn:hover {
+    background: var(--brand-hover);
+}
+
+.error {
+    color: var(--danger);
+}
+
+.server-error {
+    color: var(--danger);
+}

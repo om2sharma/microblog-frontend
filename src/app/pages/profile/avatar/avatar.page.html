@@ -1,0 +1,26 @@
+<section class="avatar">
+  <h1 class="avatar__title">Change avatar</h1>
+
+  <div class="avatar__row">
+    <div class="avatar__current">
+      <p>Current</p>
+      <img [src]="authUser?.profileImage" alt="Current avatar" class="avatar__img" />
+    </div>
+
+    <div class="avatar__new">
+      <p>New</p>
+      <div class="avatar__preview" *ngIf="previewUrl; else pick">
+        <img [src]="previewUrl" alt="New avatar preview" class="avatar__img" />
+      </div>
+      <ng-template #pick>
+        <div class="avatar__pick">No file selected</div>
+      </ng-template>
+
+      <input type="file" accept="image/*" (change)="onFileChange($event)" />
+      <button class="btn btn--primary" (click)="upload()" [disabled]="loading || !file">
+        {{ loading ? 'Uploading...' : 'Upload' }}
+      </button>
+      <p class="server-error" *ngIf="serverError">{{ serverError }}</p>
+    </div>
+  </div>
+</section>

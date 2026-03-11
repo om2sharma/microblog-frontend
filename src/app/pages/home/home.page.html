@@ -1,0 +1,29 @@
+<section class="composer">
+  <form [formGroup]="postForm" (ngSubmit)="post()">
+    <textarea formControlName="content" rows="3" placeholder="What's happening?"></textarea>
+    <div class="row">
+      <button type="submit" [disabled]="postForm.invalid || posting">Tweet</button>
+    </div>
+  </form>
+</section>
+
+<section class="feed" *ngIf="timeline">
+  <article class="tweet" *ngFor="let t of timeline.content">
+    <header>
+      <span>ID #{{t.id}}</span>
+      <span>by {{t.authorId}}</span>
+      <time>{{t.createdAt | date:'short'}}</time>
+    </header>
+
+    <div class="content" *ngIf="t.content">{{t.content}}</div>
+    <div class="meta" *ngIf="t.hashtags?.length">
+      <span *ngFor="let h of t.hashtags" class="tag">#{{h}}</span>
+    </div>
+
+    <footer class="actions">
+      <button (click)="like(t)">Like</button>
+      <button (click)="retweet(t)">Retweet</button>
+      <a [routerLink]="['/tweets', t.id]">View</a>
+    </footer>
+  </article>
+</section>

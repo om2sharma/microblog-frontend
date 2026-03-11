@@ -1,0 +1,112 @@
+/* ---- CSS Variables for quick theming (Twitter-like) ---- */
+:root {
+    --bg: #c4b8b8;
+    --bg-muted: #cfe4e4;
+    --text: #0f1419;
+    --text-muted: #536471;
+    --brand: #1d9bf0;
+    /* Twitter blue */
+    --brand-hover: #1a8cd8;
+    --border: #ced3d4;
+    --shadow: 0 2px 12px rgba(15, 20, 25, 0.08);
+}
+
+/* ---- Shell layout ---- */
+.layout-shell {
+    min-height: 100dvh;
+    background: rgb(247, 244, 247);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sticky top bar area is controlled by <app-navbar> component’s own CSS.
+   We ensure it sits above content when sticky. */
+app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: block;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Main content wrapper: centers feed like Twitter */
+.layout-content {
+    width: 100%;
+    margin-inline: auto;
+    padding: 0 12px;
+}
+
+/* ---- Responsive feed container widths (Twitter-inspired) ----
+   XS: edge-to-edge with small padding
+   SM (≥600px): slightly wider
+   MD (≥768px): fixed center column feel
+   LG (≥1024px): leave space for future right rail (trends/search) */
+@media (min-width: 600px) {
+    .layout-content {
+        max-width: 640px;
+        padding: 0 16px;
+    }
+}
+
+@media (min-width: 768px) {
+    .layout-content {
+        max-width: 700px;
+        padding: 0 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .layout-content {
+        max-width: 980px;
+        /* room for future side rail composition */
+    }
+}
+
+/* ---- Optional: helper classes you can reuse in pages ---- */
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Simple utility for muted text (timestamps, meta) */
+.text-muted {
+    color: var(--text-muted);
+}
+
+/* Links in the shell */
+a {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--brand-hover);
+    text-decoration: underline;
+}
+
+/* Keep images responsive globally (for avatars/banners later) */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Scroll behavior similar to SPA feel */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Reduce focus outline harshness while keeping accessibility */
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
